@@ -1,0 +1,10 @@
+const r = require('express').Router();
+const c = require('../controllers/slotController');
+const { protect, adminOnly } = require('../middleware/auth');
+r.use(protect);
+r.get('/', c.getSlots);
+r.get('/:id', c.getSlot);
+r.post('/', adminOnly, c.createSlot);
+r.put('/:id', adminOnly, c.updateSlot);
+r.delete('/:id', adminOnly, c.deleteSlot);
+module.exports = r;
